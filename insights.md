@@ -1,32 +1,25 @@
-```markdown
-# Insights e Boas Práticas — AWS EC2
+# 💡 Insights Aprendidos
 
-> Observações, decisões e lições aprendidas durante o laboratório EC2.
+# 📸 Insights AMI & EBS Snapshots
 
----
+## 🖼️ Amazon Machine Images (AMI)
 
-## 🔹 Segurança e Acesso
-- **Chaves SSH:** Sempre armazenar `.pem` com permissão segura (`chmod 400`)  
-- **Security Groups:** Restringir acesso SSH ao IP do usuário  
-- **Elastic IP:** Útil para manter endereço fixo após reinicialização
+### O que é uma AMI?
+- Template pré-configurado para instâncias EC2
+- Inclui: SO, aplicações, configurações
+- Pode ser pública, privada ou compartilhada
 
----
+### 🎯 Quando Criar uma AMI?
+- **Padronização** de ambientes
+- **Backup** de configurações
+- **Disaster Recovery**
+- **Auto Scaling** groups
 
-## 🔹 Backup e Persistência
-- **Snapshots EBS:** Incrementais, reduzem tempo e custo após o primeiro backup  
-- **Restaurabilidade:** Snapshots podem gerar novos volumes rapidamente  
-- **Recomendação:** Nomear snapshots com padrão `lab-<data>-<volume-id>` para rastreabilidade
+### 📝 Processo de Criação de AMI
 
----
-
-## 🔹 Custos e Gestão
-- Volumes EBS e snapshots geram cobrança — sempre limpar recursos de teste  
-- Automatizar shutdown ou exclusão de instâncias pode economizar valores significativos
-
----
-
-## 🔹 Automação e Próximos Passos
-- Scripts `User Data` ou AWS CLI podem automatizar criação de instâncias e montagem de volumes  
-- Lambda ou CloudWatch Events podem automatizar snapshots periódicos  
-- Testar integração EC2 + S3 para backup de dados
-
+# Via Console AWS:
+1. Navegar até EC2 → Instances
+2. Selecionar instância → Actions
+3. "Image and templates" → Create Image
+4. Configurar nome e descrição
+5. Adicionar tags (opcional)
